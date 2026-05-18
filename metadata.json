@@ -1,0 +1,8 @@
+{
+  "name": "Fundación Sergio Ramirez",
+  "description": "Plataforma para impulsar jóvenes talentos en el deporte de alto rendimiento, conectándolos con becas y fútbol profesional. Incluye gestión de voluntarios, donadores, patrocinadores y blog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

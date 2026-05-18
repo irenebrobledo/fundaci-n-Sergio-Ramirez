@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "General user profile for the platform",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["athlete", "volunteer", "donor", "sponsor", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "athlete": {
+      "title": "Athlete Profile",
+      "description": "Detailed profile for high-performance athletes",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "position": { "type": "string", "description": "e.g. Forward, Midfielder" },
+        "sport": { "type": "string", "description": "Specific sport" },
+        "origin": { "type": "string", "description": "City or state of origin" },
+        "startAge": { "type": "number" },
+        "bestRank": { "type": "string", "description": "Record or ranking" },
+        "motivationalPhrase": { "type": "string" },
+        "height": { "type": "string" },
+        "weight": { "type": "string" },
+        "birthDate": { "type": "string", "format": "date" },
+        "achievements": { "type": "array", "items": { "type": "string" } },
+        "aspirations": { "type": "string" },
+        "videoUrls": { "type": "array", "items": { "type": "string" } },
+        "scholarshipInterest": { "type": "boolean" },
+        "proDebutGoal": { "type": "boolean" },
+        "highlights": { "type": "string", "description": "Bio text" },
+        "status": { "type": "string", "enum": ["active", "draft", "retired"] }
+      },
+      "required": ["userId", "fullName", "position", "sport"]
+    },
+    "blogPost": {
+      "title": "Blog Post",
+      "description": "News and events shared by the foundation",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["news", "event", "training"] },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "publishedAt"]
+    },
+    "sponsor": {
+      "title": "Sponsor",
+      "description": "Information about foundation sponsors",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "website": { "type": "string" },
+        "tier": { "type": "string", "enum": ["platinum", "gold", "silver", "bronze"] }
+      },
+      "required": ["name", "tier"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "user",
+      "description": "Collection of all registered users"
+    },
+    "athletes": {
+      "schema": "athlete",
+      "description": "Public profiles of athletes"
+    },
+    "posts": {
+      "schema": "blogPost",
+      "description": "Foundation blog and news"
+    },
+    "sponsors": {
+      "schema": "sponsor",
+      "description": "List of official sponsors"
+    }
+  }
+}

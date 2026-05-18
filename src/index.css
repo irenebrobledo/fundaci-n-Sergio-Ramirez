@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--color-blue-600);
+  --color-secondary: var(--color-slate-900);
+  --color-accent: var(--color-blue-500);
+  --color-surface: var(--color-slate-50);
+  --radius-theme: 0.5rem;
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-secondary antialiased font-sans;
+  }
+}
